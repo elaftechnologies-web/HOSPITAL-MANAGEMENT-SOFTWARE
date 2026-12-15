@@ -4,7 +4,7 @@ Authentication URL Configuration
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 from .views import (
-    LoginView, LogoutView, MeView, ChangePasswordView,
+    DemoConfigView, LoginView, LogoutView, MeView, ChangePasswordView,
     UserCreateView, UserListView,
     RoleListView, RoleDetailView, RolePermissionUpdateView,
     ModuleListView,
@@ -17,6 +17,7 @@ from .views import (
 
 urlpatterns = [
     # Auth
+    path('demo-config/', DemoConfigView.as_view(), name='auth-demo-config'),
     path('login/', LoginView.as_view(), name='auth-login'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
     path('logout/', LogoutView.as_view(), name='auth-logout'),

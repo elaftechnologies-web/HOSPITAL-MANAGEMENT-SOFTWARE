@@ -1,6 +1,7 @@
 """
 Authentication Views
 """
+import os
 import secrets
 import string
 from django.db.models import Q
@@ -16,6 +17,19 @@ from .serializers import (
     RolePermissionUpdateSerializer, CustomRoleSerializer, UserManagementAuditLogSerializer
 )
 from .permissions import IsAdminUser, IsSuperAdminOnly
+
+
+class DemoConfigView(APIView):
+    """GET /auth/demo-config/ — Return runtime demo password only when SEED_DEMO_DATA=true."""
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        seed_enabled = os.environ.get('SEED_DEMO_DATA', 'false').lower() == 'true'
+        demo_password = os.environ.get('DEMO_PASSWORD', '') if seed_enabled else ''
+        return Response({
+            'demo_mode': bool(seed_enabled and demo_password),
+            'demo_password': demo_password,
+        })
 
 
 class LoginView(TokenObtainPairView):

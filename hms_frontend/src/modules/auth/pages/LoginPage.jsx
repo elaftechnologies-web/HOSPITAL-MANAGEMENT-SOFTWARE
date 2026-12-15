@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useLoginMutation } from '../services/authApi'
-import { APP_NAME, DEMO_MODE } from '../../../config/appConfig'
+import { APP_NAME, DEMO_MODE, DEMO_PASSWORD } from '../../../config/appConfig'
 import {
   Mail, Lock, Eye, EyeOff, Shield, Activity,
   Users, ClipboardList, HeartPulse, Loader2,
@@ -45,9 +45,24 @@ export default function LoginPage() {
   const [focusEmail, setFocusEmail]   = useState(false)
   const [focusPass, setFocusPass]     = useState(false)
   const [selectedRole, setSelectedRole] = useState(null)
+  const [demoPassword, setDemoPassword] = useState(DEMO_PASSWORD)
+
+  useEffect(() => {
+    if (!DEMO_MODE || DEMO_PASSWORD) return
+    let active = true
+    fetch('/api/v1/auth/demo-config/')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.demo_password) {
+          setDemoPassword(data.demo_password)
+        }
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
 
   const handleQuickFill = (acc) => {
-    setForm({ email: acc.email, password: '' })
+    setForm({ email: acc.email, password: demoPassword })
     setSelectedRole(acc.role)
     setError('')
   }
@@ -291,7 +306,9 @@ export default function LoginPage() {
                 <CheckCircle2 size={15} color="#3b82f6" />
                 <div>
                   <div style={{ color: '#60a5fa', fontWeight: 700, fontSize: '0.79rem' }}>{selectedRole} selected</div>
-                  <div style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.7rem' }}>{form.email}</div>
+                  <div style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.7rem' }}>
+                    {form.email}{demoPassword ? ` • ${demoPassword}` : ''}
+                  </div>
                 </div>
               </div>
               <button onClick={() => { setSelectedRole(null); setForm({ email: '', password: '' }) }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.35)', display: 'flex', padding: '2px' }}>

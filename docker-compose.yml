@@ -181,7 +181,8 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_APP_NAME: ${VITE_APP_NAME:-HMS}
-        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-false}
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-true}
+        VITE_DEMO_PASSWORD: ${VITE_DEMO_PASSWORD:-${DEMO_PASSWORD:-}}
     restart: unless-stopped
     expose: ["80"]
 
