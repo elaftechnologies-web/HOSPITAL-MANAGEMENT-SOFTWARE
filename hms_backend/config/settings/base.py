@@ -108,8 +108,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',  # works with both psycopg2 and psycopg3
-        'NAME': env('POSTGRES_DB'),
-        'USER': env('POSTGRES_USER'),
+        'NAME': env('POSTGRES_DB', default='hms_db'),
+        'USER': env('POSTGRES_USER', default='hms_user'),
         'PASSWORD': env('POSTGRES_PASSWORD'),
         'HOST': env('POSTGRES_HOST', default='postgres'),
         'PORT': env('POSTGRES_PORT', default='5432'),
@@ -226,13 +226,39 @@ SPECTACULAR_SETTINGS = {
 }
 
 # ─── Email ─────────────────────────────────────────────────────────────────────
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = env('EMAIL_HOST', default='smtp.mailtrap.io')
+EMAIL_HOST = env('EMAIL_HOST', default='').strip()
 EMAIL_PORT = env.int('EMAIL_PORT', default=587)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
 EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='')
+EMAIL_BACKEND = (
+    'django.core.mail.backends.smtp.EmailBackend'
+    if EMAIL_HOST
+    else 'django.core.mail.backends.console.EmailBackend'
+)
+
+# ─── Optional Object Storage (S3 / MinIO) ──────────────────────────────────────
+USE_S3 = env.bool('USE_S3', default=False)
+AWS_ACCESS_KEY_ID = env('AWS_ACCESS_KEY_ID', default='').strip()
+AWS_SECRET_ACCESS_KEY = env('AWS_SECRET_ACCESS_KEY', default='').strip()
+AWS_STORAGE_BUCKET_NAME = env('AWS_STORAGE_BUCKET_NAME', default='').strip()
+AWS_S3_ENDPOINT_URL = env('AWS_S3_ENDPOINT_URL', default='').strip()
+
+if USE_S3 and AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY and AWS_STORAGE_BUCKET_NAME:
+    DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+
+# ─── Optional Third-Party Integrations ─────────────────────────────────────────
+TWILIO_ACCOUNT_SID = env('TWILIO_ACCOUNT_SID', default='').strip()
+TWILIO_AUTH_TOKEN = env('TWILIO_AUTH_TOKEN', default='').strip()
+TWILIO_FROM_NUMBER = env('TWILIO_FROM_NUMBER', default='').strip()
+SENDGRID_API_KEY = env('SENDGRID_API_KEY', default='').strip()
+JAZZCASH_MERCHANT_ID = env('JAZZCASH_MERCHANT_ID', default='').strip()
+JAZZCASH_PASSWORD = env('JAZZCASH_PASSWORD', default='').strip()
+JAZZCASH_INTEGRITY_SALT = env('JAZZCASH_INTEGRITY_SALT', default='').strip()
+JAZZCASH_RETURN_URL = env('JAZZCASH_RETURN_URL', default='').strip()
+EASYPAISA_STORE_ID = env('EASYPAISA_STORE_ID', default='').strip()
+EASYPAISA_HASH_KEY = env('EASYPAISA_HASH_KEY', default='').strip()
 
 # ─── Logging ───────────────────────────────────────────────────────────────────
 LOGGING = {
@@ -280,7 +306,7 @@ HMS_SETTINGS = {
     'DEFAULT_SLOT_DURATION_MINS': 15,
     'LOW_STOCK_THRESHOLD': 20,
     'NOTIFICATION_SERVICE_URL': env('NOTIFICATION_SERVICE_URL', default='http://notifications_svc:8001'),
-    'AI_SERVICE_URL': env('AI_SERVICE_URL', default='http://ai_svc:8002'),
+    'AI_SERVICE_URL': env('AI_SERVICE_URL', default=''),
 }
 
 CORS_ALLOW_HEADERS = [

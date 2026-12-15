@@ -9,7 +9,6 @@ from typing import Optional, List
 import httpx
 import os
 
-app = FastAPI(
 APP_NAME = os.getenv("APP_NAME", "HMS")
 
 app = FastAPI(
@@ -66,8 +65,8 @@ async def send_sms_twilio(to: str, message: str):
     from_number = os.getenv("TWILIO_FROM_NUMBER")
 
     if not all([account_sid, auth_token, from_number]):
-        print(f"[SMS] MOCK SMS to {to}: {message}")
-        return {"status": "mock", "to": to}
+        print(f"[SMS] Twilio not configured; skipped SMS to {to}")
+        return {"status": "not_configured", "detail": "Twilio SMS integration is not configured", "to": to}
 
     async with httpx.AsyncClient() as client:
         response = await client.post(
