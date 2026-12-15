@@ -1,6 +1,6 @@
 /**
  * WebSocket client for OPD queue real-time updates.
- * Connects to: ws://HOST/ws/opd/queue/{deptId}/?token=JWT
+ * Connects to the current host at /ws/opd/queue/{deptId}/?token=JWT
  */
 
 class OPDQueueWebSocket {
@@ -13,8 +13,8 @@ class OPDQueueWebSocket {
   }
 
   connect(deptId, token, onUpdate) {
-    const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:8000'
-    const url = `${WS_URL}/ws/opd/queue/${deptId}/?token=${token}`
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+    const url = `${protocol}//${window.location.host}/ws/opd/queue/${deptId}/?token=${encodeURIComponent(token)}`
 
     this.socket = new WebSocket(url)
 

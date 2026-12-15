@@ -234,7 +234,7 @@ def generate_temp_password():
     """Generates a random secure temporary password."""
     chars = string.ascii_letters + string.digits
     rand_str = ''.join(secrets.choice(chars) for _ in range(6))
-    return f"Medcare@{rand_str}!"
+    return f"HMS@{rand_str}!"
 
 
 class SuperAdminUserManagementAPIView(APIView):

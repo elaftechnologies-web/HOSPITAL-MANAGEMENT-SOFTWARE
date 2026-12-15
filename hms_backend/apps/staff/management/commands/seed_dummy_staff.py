@@ -4,10 +4,12 @@ Management command to seed realistic dummy staff, doctors, nurses, pharmacists, 
 Usage:
     python manage.py seed_dummy_staff
 """
+import os
 import uuid
 import random
 from datetime import date, timedelta
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
 from apps.authentication.models import User, Role, UserRole
@@ -18,6 +20,9 @@ class Command(BaseCommand):
     help = 'Seeds realistic dummy staff members across all medical and administrative departments.'
 
     def handle(self, *args, **options):
+        demo_password = os.environ.get('DEMO_PASSWORD', '')
+        if not demo_password:
+            raise CommandError('DEMO_PASSWORD must be set before seeding dummy staff.')
         self.stdout.write(self.style.NOTICE("Starting dummy staff seeding..."))
 
         # 1. Seed or Get Departments
@@ -47,7 +52,7 @@ class Command(BaseCommand):
                     'name': d['name'],
                     'floor': d['floor'],
                     'phone_extension': d['phone_extension'],
-                    'description': f"{d['name']} department of MedCare Hospital."
+                    'description': f"{d['name']} department of {settings.APP_NAME}."
                 }
             )
             departments[d['code']] = dept_obj
@@ -429,7 +434,7 @@ class Command(BaseCommand):
                 }
             )
             if created:
-                user.set_password('password123')
+                user.set_password(demo_password)
                 user.save()
                 created_count += 1
             else:

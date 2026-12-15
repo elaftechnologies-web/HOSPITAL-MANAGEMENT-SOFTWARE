@@ -26,7 +26,7 @@ export default function AmbulanceDashboard() {
       vehicle_no: fd.get('vehicle_no') || 'AMB-101',
       patient_name: fd.get('patient_name') || 'Emergency Pickup',
       pickup: fd.get('pickup') || 'Pickup Location',
-      destination: fd.get('destination') || 'HMS System ER Trauma Bay',
+      destination: fd.get('destination') || 'HMS ER Trauma Bay',
       purpose: fd.get('purpose') || 'Emergency Transfer',
       status: 'DISPATCHED'
     }
@@ -134,7 +134,7 @@ export default function AmbulanceDashboard() {
 
               <div style={{ marginBottom: '1rem' }}>
                 <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: '0.3rem' }}>Destination</label>
-                <input name="destination" defaultValue="HMS System ER Trauma Bay" className="form-control" />
+                <input name="destination" defaultValue="HMS ER Trauma Bay" className="form-control" />
               </div>
 
               <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '1.25rem' }}>

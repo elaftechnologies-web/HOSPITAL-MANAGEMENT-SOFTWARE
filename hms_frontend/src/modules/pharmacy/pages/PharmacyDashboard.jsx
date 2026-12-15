@@ -1217,7 +1217,7 @@ export default function PharmacyDashboard() {
         }}>
           <div className="card" style={{ width: '100%', maxWidth: '420px', padding: '1.5rem', background: '#ffffff', color: '#000000', fontFamily: 'monospace' }}>
             <div style={{ textAlign: 'center', borderBottom: '2px dashed #000000', paddingBottom: '0.75rem', marginBottom: '0.75rem' }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 900, margin: 0 }}>HMS SYSTEM PHARMACY</h2>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 900, margin: 0 }}>HMS PHARMACY</h2>
               <p style={{ fontSize: '0.75rem', margin: '2px 0' }}>Main Boulevard, Lahore, Pakistan • Ph: 042-111-633-227</p>
               <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: '6px 0 0' }}>MEDICAL STORE POS RECEIPT</h3>
             </div>
@@ -1268,7 +1268,7 @@ export default function PharmacyDashboard() {
             </div>
 
             <div style={{ textAlign: 'center', fontSize: '0.7rem', marginTop: '1rem', borderTop: '1px solid #ccc', paddingTop: '0.5rem' }}>
-              Thank you for choosing HMS System Pharmacy!<br />
+              Thank you for choosing HMS Pharmacy!<br />
               Medicines sold are non-returnable without original receipt.
             </div>
 

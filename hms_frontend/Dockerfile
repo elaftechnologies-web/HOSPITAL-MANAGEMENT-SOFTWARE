@@ -1,7 +1,15 @@
-FROM node:20-alpine
+FROM node:20-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json* ./
-RUN npm install
+RUN npm ci
 COPY . .
-EXPOSE 3000
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+ARG VITE_APP_NAME=HMS
+ARG VITE_DEMO_MODE=false
+ENV VITE_APP_NAME=${VITE_APP_NAME} \
+	VITE_DEMO_MODE=${VITE_DEMO_MODE}
+RUN npm run build
+
+FROM nginx:alpine AS production
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80

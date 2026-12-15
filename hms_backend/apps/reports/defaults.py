@@ -1,7 +1,5 @@
-"""
-Default Report Format Configurations & Available Schema Fields
-for every printable report document in HMS System.
-"""
+"""Default report configurations and fields for printable HMS documents."""
+from django.conf import settings
 
 REPORT_TYPES = [
     ('LAB_REPORT', 'Lab / Blood Test Report'),
@@ -18,11 +16,11 @@ REPORT_TYPES = [
 
 DEFAULT_HEADER = {
     'show_header': True,
-    'hospital_name': 'HMS System',
+    'hospital_name': settings.APP_NAME,
     'tagline': 'Excellence in Healthcare & Diagnostics',
     'address': 'Main Boulevard, Healthcare District, Medical City',
-    'phone': '+92 (042) 111-MEDCARE / +92 300 1234567',
-    'email': 'info@medcarehospital.com | www.medcarehospital.com',
+    'phone': '',
+    'email': '',
     'logo_url': 'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=200&auto=format&fit=crop&q=80',
     'logo_position': 'left',  # 'left' | 'center' | 'right'
     'logo_width': 70,         # px / pt width

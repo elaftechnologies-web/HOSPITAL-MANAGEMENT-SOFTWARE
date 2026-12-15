@@ -77,7 +77,7 @@ export default function StaffRegisterPage() {
                 <input
                   type="email"
                   className="form-control"
-                  placeholder="doctor@medcare.com"
+                  placeholder="doctor@hms.local"
                   {...register('email', { required: 'Email address is required' })}
                 />
                 {errors.email && <span className="form-error">{errors.email.message}</span>}

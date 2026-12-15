@@ -1,13 +1,22 @@
-"""
-MEDCARE HMS — Root URL Configuration
-"""
+"""HMS root URL configuration."""
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
 
+admin.site.site_header = settings.APP_NAME
+admin.site.site_title = f'{settings.APP_NAME} Administration'
+admin.site.index_title = 'Administration'
+
+
+def healthz(_request):
+    return JsonResponse({'status': 'ok'})
+
+
 urlpatterns = [
+    path('healthz/', healthz, name='healthz'),
     # Django Admin
     path('django-admin/', admin.site.urls),
 

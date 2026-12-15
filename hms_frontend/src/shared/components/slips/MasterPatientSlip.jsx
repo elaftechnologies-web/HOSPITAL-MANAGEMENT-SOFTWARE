@@ -124,7 +124,7 @@ export default function MasterPatientSlip({ visitData, billingSummary, onClose }
               </div>
               <div>
                 <h1 style={{ margin: 0, fontSize: '1.6rem', color: '#1e3a8a', fontWeight: 800, letterSpacing: '0.5px' }}>
-                  HMS SYSTEM
+                  HMS
                 </h1>
                 <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: '#475569', fontWeight: 600 }}>
                   TERTIARY CARE & SPECIALIST CLINICS — KARACHI

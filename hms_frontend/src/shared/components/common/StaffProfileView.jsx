@@ -62,9 +62,9 @@ export default function StaffProfileView({ staff: inputStaff = null, staffId = n
   const department = staffData?.department?.name || staffData?.department_name || user?.department_name || 'General Administration'
   const empId = staffData?.employee_id || user?.employee_id || 'EMP-2026-MED'
   const bloodGroup = staffData?.blood_group || user?.blood_group || 'O+'
-  const phone = user?.phone || staffData?.office_phone || '+92 (042) 111-MEDCARE'
+  const phone = user?.phone || staffData?.office_phone || ''
   const emergencyPhone = staffData?.emergency_contact || user?.phone || '+92 300 1234567'
-  const qrToken = staffData?.qr_token || user?.qr_token || empId || 'MEDCARE-SECURE-QR-2026'
+  const qrToken = staffData?.qr_token || user?.qr_token || empId || 'HMS-STAFF-QR'
   const avatarUrl = user?.avatar || staffData?.avatar || null
   const cnic = staffData?.cnic || '35202-0000000-1'
   const qualification = staffData?.qualification || 'MBBS, FCPS'
@@ -276,7 +276,7 @@ export default function StaffProfileView({ staff: inputStaff = null, staffId = n
                         fontWeight: 900, fontSize: '12px'
                       }}>+</div>
                       <div>
-                        <div style={{ fontSize: '10px', fontWeight: 900, letterSpacing: '0.04em', color: '#ffffff' }}>HMS SYSTEM</div>
+                        <div style={{ fontSize: '10px', fontWeight: 900, letterSpacing: '0.04em', color: '#ffffff' }}>HMS</div>
                         <div style={{ fontSize: '6.5px', color: '#e0f2fe', letterSpacing: '0.06em', fontWeight: 600 }}>STAFF IDENTIFICATION CARD</div>
                       </div>
                     </div>
@@ -378,7 +378,7 @@ export default function StaffProfileView({ staff: inputStaff = null, staffId = n
                     background: '#f8fafc', padding: '6px', borderRadius: '6px',
                     border: '1px dashed #cbd5e1', textAlign: 'center', fontSize: '7px', color: '#475569'
                   }}>
-                    <strong style={{ color: '#0f172a', display: 'block', fontSize: '7.5px' }}>PROPERTY OF HMS SYSTEM</strong>
+                    <strong style={{ color: '#0f172a', display: 'block', fontSize: '7.5px' }}>PROPERTY OF HMS</strong>
                     If found, please return to: Main Boulevard, Healthcare District, Medical City
                   </div>
 
@@ -446,7 +446,7 @@ export default function StaffProfileView({ staff: inputStaff = null, staffId = n
             <div className="card" style={{ padding: '1.25rem' }}>
               <h4 style={{ margin: '0 0 1rem 0', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>Contact & Identity</h4>
               <div style={{ fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div><span style={{ color: '#64748b' }}>Email:</span> <strong>{user?.email || 'staff@medcare.com'}</strong></div>
+                <div><span style={{ color: '#64748b' }}>Email:</span> <strong>{user?.email || ''}</strong></div>
                 <div><span style={{ color: '#64748b' }}>Phone:</span> <strong>{phone}</strong></div>
                 <div><span style={{ color: '#64748b' }}>Emergency Phone:</span> <strong>{emergencyPhone}</strong></div>
                 <div><span style={{ color: '#64748b' }}>CNIC Number:</span> <strong>{cnic}</strong></div>

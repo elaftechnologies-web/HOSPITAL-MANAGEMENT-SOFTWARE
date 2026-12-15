@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../../config/appConfig'
 import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { selectCurrentUser, selectUserRole } from '../../auth/store/authSlice'
@@ -49,7 +50,7 @@ export default function SettingsPage() {
 
   // Hospital Settings Form
   const [hospitalForm, setHospitalForm] = useState({
-    name: 'HMS System',
+    name: APP_NAME,
     tagline: 'Excellence in Healthcare & Patient Wellbeing',
     phone: '+92 (51) 111-HMS',
     email: 'contact@hms-hospital.com',

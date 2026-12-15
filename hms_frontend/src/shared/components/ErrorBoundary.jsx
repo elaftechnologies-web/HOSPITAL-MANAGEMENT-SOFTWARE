@@ -12,7 +12,7 @@ export default class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('HMS System ErrorBoundary caught an error:', error, errorInfo)
+    console.error('HMS ErrorBoundary caught an error:', error, errorInfo)
     this.setState({ errorInfo })
   }
 

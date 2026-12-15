@@ -1,5 +1,5 @@
 ﻿"""
-Notification WebSocket Consumer — MEDCARE HMS
+Notification WebSocket Consumer — HMS
 Personal notification channel per authenticated user.
 URL: ws://SERVER/ws/notifications/?token=<JWT>
 Group: user_<user_id>_notifications

@@ -18,7 +18,7 @@ This application supports **Standalone Interactive Demo Mode**. When deployed on
    - **Root Directory**: `hms_frontend`
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
-4. Click **Deploy**. Vercel will automatically generate your live dummy preview link (e.g. `https://medcare-hospital-xxx.vercel.app`).
+4. Click **Deploy**. Vercel will automatically generate your live dummy preview link (e.g. `https://hms-hospital-xxx.vercel.app`).
 
 ---
 
@@ -33,7 +33,7 @@ This application supports **Standalone Interactive Demo Mode**. When deployed on
    - **Set up and deploy?**: `Y`
    - **Which scope?**: Select your Vercel account
    - **Link to existing project?**: `N`
-   - **Project Name**: `medcare-hms-frontend`
+   - **Project Name**: `hms-frontend`
    - **In which directory is your code located?**: `./`
 3. Vercel will output your live preview link instantly!
 

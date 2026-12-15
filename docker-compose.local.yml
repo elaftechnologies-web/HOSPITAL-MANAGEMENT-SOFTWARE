@@ -1,0 +1,32 @@
+# Local development override (NOT auto-loaded by Coolify).
+# Run locally with:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
+
+  backend:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DEBUG: "True"
+    ports:
+      - "8000:8000"
+
+  minio:
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+  celery_flower:
+    ports:
+      - "5555:5555"
+
+  nginx:
+    ports:
+      - "8080:80"

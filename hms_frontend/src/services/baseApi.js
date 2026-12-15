@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import { setCredentials, logout } from '../modules/auth/store/authSlice'
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
+const BASE_URL = '/api/v1'
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: BASE_URL,

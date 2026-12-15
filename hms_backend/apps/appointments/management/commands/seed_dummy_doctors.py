@@ -1,9 +1,10 @@
-﻿"""
+"""
 Management command: seed_dummy_doctors
 Usage: python manage.py seed_dummy_doctors
 Creates 5 realistic doctor accounts with Staff profiles, DoctorFee, and weekly schedules.
 """
-from django.core.management.base import BaseCommand
+import os
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 import datetime
 
@@ -11,7 +12,7 @@ DOCTORS = [
     {
         "first_name": "Ayesha", "last_name": "Siddiqui",
         "email": "ayesha.siddiqui@medcare.pk",
-        "password": "Doctor@1234", "employee_id": "EMP-DOC-001",
+        "employee_id": "EMP-DOC-001",
         "designation": "consultant", "employment_type": "full_time",
         "qualification": "MBBS, FCPS (Gynecology)", "experience_years": 12,
         "pmdc_no": "PMDC-78234", "blood_group": "B+", "joining_date": "2018-03-15",
@@ -23,7 +24,7 @@ DOCTORS = [
     {
         "first_name": "Kamran", "last_name": "Akhtar",
         "email": "kamran.akhtar@medcare.pk",
-        "password": "Doctor@1234", "employee_id": "EMP-DOC-002",
+        "employee_id": "EMP-DOC-002",
         "designation": "specialist", "employment_type": "full_time",
         "qualification": "MBBS, MD (Cardiology)", "experience_years": 18,
         "pmdc_no": "PMDC-45120", "blood_group": "O+", "joining_date": "2015-07-01",
@@ -35,7 +36,7 @@ DOCTORS = [
     {
         "first_name": "Bilal", "last_name": "Hussain",
         "email": "bilal.hussain@medcare.pk",
-        "password": "Doctor@1234", "employee_id": "EMP-DOC-003",
+        "employee_id": "EMP-DOC-003",
         "designation": "consultant", "employment_type": "full_time",
         "qualification": "MBBS, FCPS (Internal Medicine)", "experience_years": 9,
         "pmdc_no": "PMDC-61045", "blood_group": "A+", "joining_date": "2020-01-10",
@@ -47,7 +48,7 @@ DOCTORS = [
     {
         "first_name": "Fatima", "last_name": "Malik",
         "email": "fatima.malik@medcare.pk",
-        "password": "Doctor@1234", "employee_id": "EMP-DOC-004",
+        "employee_id": "EMP-DOC-004",
         "designation": "specialist", "employment_type": "full_time",
         "qualification": "MBBS, FCPS (Pediatrics)", "experience_years": 7,
         "pmdc_no": "PMDC-90234", "blood_group": "AB+", "joining_date": "2021-06-01",
@@ -59,7 +60,7 @@ DOCTORS = [
     {
         "first_name": "Usman", "last_name": "Farooq",
         "email": "usman.farooq@medcare.pk",
-        "password": "Doctor@1234", "employee_id": "EMP-DOC-005",
+        "employee_id": "EMP-DOC-005",
         "designation": "consultant", "employment_type": "full_time",
         "qualification": "MBBS, MS (Orthopedics)", "experience_years": 15,
         "pmdc_no": "PMDC-33871", "blood_group": "O-", "joining_date": "2016-09-20",
@@ -75,6 +76,10 @@ class Command(BaseCommand):
     help = "Seeds 5 realistic dummy doctor accounts with Staff profiles, fees, and schedules."
 
     def handle(self, *args, **options):
+        demo_password = os.environ.get("DEMO_PASSWORD", "")
+        if not demo_password:
+            raise CommandError("DEMO_PASSWORD must be set before seeding dummy doctors.")
+
         from apps.authentication.models import User, Role, UserRole
         from apps.staff.models import Staff, Department, Specialization, DoctorFee, DoctorSchedule
 
@@ -115,7 +120,7 @@ class Command(BaseCommand):
 
                 user = User.objects.create_user(
                     email=doc["email"],
-                    password=doc["password"],
+                    password=demo_password,
                     first_name=doc["first_name"],
                     last_name=doc["last_name"],
                     is_active=True,
@@ -175,8 +180,6 @@ class Command(BaseCommand):
             f"Done! {created_count} doctor(s) created, {skipped_count} skipped."
         ))
         self.stdout.write("")
-        self.stdout.write("Login credentials (all use email as username):")
-        self.stdout.write("  Password for all: Doctor@1234")
-        self.stdout.write("")
+        self.stdout.write("Seeded doctor accounts (use DEMO_PASSWORD to sign in):")
         for doc in DOCTORS:
             self.stdout.write(f"  {doc['email']:35s}  Dr. {doc['first_name']} {doc['last_name']} ({doc['department_name']})")

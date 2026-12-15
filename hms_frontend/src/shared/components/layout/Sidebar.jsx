@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentUser, selectUserRole, logout } from '../../../modules/auth/store/authSlice'
 import { usePermission, useIsAdmin } from '../../../modules/auth/hooks/usePermission'
 import StaffIdCardModal from '../common/StaffIdCardModal'
+import { APP_NAME } from '../../../config/appConfig'
 import toast from 'react-hot-toast'
 import {
   LayoutDashboard, Users, Calendar, Ticket, Stethoscope, Pill,
@@ -180,7 +181,7 @@ export default function Sidebar() {
           <Hospital size={20} color="#ffffff" />
         </div>
         <div className="sidebar-logo-text">
-          <div className="sidebar-logo-title">HMS</div>
+          <div className="sidebar-logo-title">{APP_NAME}</div>
           <div className="sidebar-logo-subtitle">SYSTEM</div>
         </div>
       </div>

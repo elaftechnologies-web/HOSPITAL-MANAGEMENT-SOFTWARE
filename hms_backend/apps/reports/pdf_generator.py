@@ -1,5 +1,5 @@
 """
-Universal Dynamic ReportLab PDF Generator Engine for HMS System Report Format Builder.
+Universal Dynamic ReportLab PDF Generator Engine for HMS Report Format Builder.
 Renders customized PDFs based on user-defined layout_config JSON for ALL hospital document types:
 - PRESCRIPTION (OPD Prescription Slip)
 - LAB_REPORT (Lab & Diagnostic Test Report)
@@ -10,6 +10,7 @@ Renders customized PDFs based on user-defined layout_config JSON for ALL hospita
 - PATIENT_SLIP (OPD Registration & Token Queue Slip)
 - STAFF_ID_CARD (Staff Official QR Badge)
 """
+from django.conf import settings
 import io
 import os
 import qrcode
@@ -35,7 +36,7 @@ def hex_to_color(hex_str, default=colors.HexColor('#1e40af')):
 def generate_barcode_flowable(barcode_type, data_value, width=65, height=65):
     """Generates Code128 or 2D QR Code flowable element."""
     if not data_value:
-        data_value = "MEDCARE-REF-2026-0001"
+        data_value = f"{settings.APP_NAME}-REF-2026-0001"
 
     if barcode_type == 'qr':
         try:
@@ -124,9 +125,9 @@ def build_staff_id_card_pdf(layout_config, report_data=None):
     accent_hex = styling_cfg.get('accent_color', '#0284c7')
     accent_color = hex_to_color(accent_hex, colors.HexColor('#0284c7'))
     
-    hospital_name = header_cfg.get('hospital_name', 'HMS System').upper()
+    hospital_name = header_cfg.get('hospital_name', settings.APP_NAME).upper()
     address = header_cfg.get('address', 'Main Boulevard, Healthcare District, Medical City')
-    phone = header_cfg.get('phone', '+92 (042) 111-MEDCARE')
+    phone = header_cfg.get('phone', '')
     
     card_w, card_h = 85.6 * mm, 54 * mm
     buffer = io.BytesIO()
@@ -198,7 +199,7 @@ def build_staff_id_card_pdf(layout_config, report_data=None):
     p.drawString(text_x, 13.5 * mm, f"Blood Group: {blood_group}")
     
     # Scannable QR Code bottom right
-    qr_token = report_data.get('qr_token') or emp_id or 'MEDCARE-QR-2026'
+    qr_token = report_data.get('qr_token') or emp_id or f'{settings.APP_NAME}-QR-2026'
     try:
         qr_img = qrcode.make(str(qr_token))
         qr_buf = io.BytesIO()
@@ -251,7 +252,7 @@ def build_staff_id_card_pdf(layout_config, report_data=None):
     
     p.setFillColor(colors.HexColor('#475569'))
     p.setFont("Helvetica-Bold", 5.5)
-    p.drawCentredString(card_w / 2.0, 20 * mm, "PROPERTY OF HMS SYSTEM")
+    p.drawCentredString(card_w / 2.0, 20 * mm, f"PROPERTY OF {settings.APP_NAME.upper()}")
     p.setFont("Helvetica", 5)
     p.drawCentredString(card_w / 2.0, 16.5 * mm, f"If found, please return to: {hospital_name}")
     p.drawCentredString(card_w / 2.0, 13 * mm, address[:55])
@@ -315,10 +316,10 @@ def build_opd_token_receipt_pdf(layout_config, report_data=None):
     y = page_h - margin  # starts at top (approx 552 pt)
 
     # ── 1. HEADER ─────────────────────────────────────────────────────────────
-    hospital_name = header_cfg.get('hospital_name', 'HMS System').upper()
+    hospital_name = header_cfg.get('hospital_name', settings.APP_NAME).upper()
     tagline = header_cfg.get('tagline', 'Excellence in Healthcare & Diagnostics')
     address = header_cfg.get('address', 'Main Boulevard, Healthcare District, Medical City')
-    phone = header_cfg.get('phone', 'Tel: +92 (042) 111-MEDCARE / +92 300 1234567')
+    phone = header_cfg.get('phone', '')
     logo_url = header_cfg.get('logo_url', '')
     logo_width = 48  # pt
 
@@ -696,7 +697,7 @@ def build_dynamic_pdf(layout_config, report_data=None, sample_mode=False):
     # ─── 1. HEADER SECTION ────────────────────────────────────────────────────
     if header_cfg.get('show_header', True):
         header_text = [
-            Paragraph(f"<b>{header_cfg.get('hospital_name', 'HMS System')}</b>", title_style),
+            Paragraph(f"<b>{header_cfg.get('hospital_name', settings.APP_NAME)}</b>", title_style),
             Paragraph(header_cfg.get('tagline', 'Excellence in Healthcare & Medical Services'), sub_style),
             Paragraph(header_cfg.get('address', 'Main Boulevard, Healthcare District'), sub_style),
             Paragraph(f"Phone: {header_cfg.get('phone', '')} | Email: {header_cfg.get('email', '')}", sub_style),
@@ -714,7 +715,7 @@ def build_dynamic_pdf(layout_config, report_data=None, sample_mode=False):
         barcode_flowable = None
         if barcode_cfg.get('enabled', True) and barcode_cfg.get('position', 'top_right').startswith('top'):
             target_field = barcode_cfg.get('data_field', 'report_id')
-            data_val = (report_data or {}).get(target_field, (report_data or {}).get('rx_number', 'MEDCARE-REF-001'))
+            data_val = (report_data or {}).get(target_field, (report_data or {}).get('rx_number', f'{settings.APP_NAME}-REF-001'))
             barcode_flowable = generate_barcode_flowable(barcode_cfg.get('type', 'code128'), data_val)
 
         header_table_data = []
@@ -1050,7 +1051,7 @@ def build_dynamic_pdf(layout_config, report_data=None, sample_mode=False):
                     Spacer(1, 28),
                     HRFlowable(width="80%", thickness=1, color=colors.HexColor('#94a3b8'), spaceAfter=4),
                     Paragraph(f"<b>{s.get('label', 'Authorized Signature')}</b>", sub_style),
-                    Paragraph("HMS System Certified Staff", sub_style),
+                    Paragraph(f"{settings.APP_NAME} Certified Staff", sub_style),
                 ]
                 sig_cells.append(sig_cell)
 
@@ -1072,7 +1073,7 @@ def build_dynamic_pdf(layout_config, report_data=None, sample_mode=False):
     # Bottom Barcode / QR Code placement if position starts with 'bottom'
     if barcode_cfg.get('enabled', True) and barcode_cfg.get('position', '').startswith('bottom'):
         target_field = barcode_cfg.get('data_field', 'report_id')
-        data_val = (report_data or {}).get(target_field, (report_data or {}).get('rx_number', 'MEDCARE-REF-001'))
+        data_val = (report_data or {}).get(target_field, (report_data or {}).get('rx_number', f'{settings.APP_NAME}-REF-001'))
         b_flowable = generate_barcode_flowable(barcode_cfg.get('type', 'code128'), data_val)
         story.append(Spacer(1, 8))
         story.append(KeepTogether([b_flowable]))

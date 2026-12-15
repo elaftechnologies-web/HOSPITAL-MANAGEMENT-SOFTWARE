@@ -97,10 +97,9 @@ export function useNotificationsWS() {
       return
     }
 
-    // Build WS URL directly targeting backend or local proxy
+    // Connect through the same-origin gateway so HTTPS pages use secure WebSockets.
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const wsHost = window.location.hostname === 'localhost' ? 'localhost:8000' : window.location.host
-    const wsUrl = `${protocol}//${wsHost}/ws/notifications/?token=${encodeURIComponent(token)}`
+    const wsUrl = `${protocol}//${window.location.host}/ws/notifications/?token=${encodeURIComponent(token)}`
 
     try {
       const ws = new WebSocket(wsUrl)

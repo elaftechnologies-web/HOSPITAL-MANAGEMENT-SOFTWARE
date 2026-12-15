@@ -1,4 +1,6 @@
+import os
 from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
 from django.contrib.auth import get_user_model
 from apps.authentication.models import Role, UserRole
 
@@ -9,7 +11,9 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         email = 'superadmin@medcare.com'
-        password = 'SuperAdmin123!'
+        password = os.environ.get('SUPERADMIN_PASSWORD', '')
+        if not password:
+            raise CommandError('SUPERADMIN_PASSWORD must be set to create or update the super admin.')
 
         super_role, _ = Role.objects.get_or_create(
             name=Role.SUPER_ADMIN,
@@ -40,7 +44,5 @@ class Command(BaseCommand):
             defaults={'is_primary': True}
         )
 
-        if created:
-            self.stdout.write(self.style.SUCCESS(f"Successfully created Super Admin account: {email} / {password}"))
-        else:
-            self.stdout.write(self.style.SUCCESS(f"Successfully updated Super Admin account password: {email} / {password}"))
+        action = 'created' if created else 'updated'
+        self.stdout.write(self.style.SUCCESS(f"Super Admin account {action}: {email}"))

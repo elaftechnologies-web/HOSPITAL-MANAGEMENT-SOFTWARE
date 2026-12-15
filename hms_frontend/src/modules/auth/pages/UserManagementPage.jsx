@@ -593,7 +593,7 @@ export default function UserManagementPage() {
 
                 <div style={{ marginBottom: '0.75rem' }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: 4 }}>Email (Login Username) *</label>
-                  <input type="email" name="email" className="form-control" placeholder="sarah.ahmed@medcare.com" required />
+                  <input type="email" name="email" className="form-control" placeholder="sarah.ahmed@hms.local" required />
                 </div>
 
                 <div style={{ marginBottom: '0.75rem' }}>

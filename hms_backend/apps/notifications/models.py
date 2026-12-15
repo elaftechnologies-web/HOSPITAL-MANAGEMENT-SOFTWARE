@@ -1,5 +1,5 @@
 ﻿"""
-Notifications Models — MEDCARE HMS
+Notifications Models — HMS
 """
 import uuid
 from django.db import models

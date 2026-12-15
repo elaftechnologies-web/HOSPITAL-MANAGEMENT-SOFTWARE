@@ -4,6 +4,7 @@ import { selectAccessToken, selectUserRole } from '../../../modules/auth/store/a
 import DashboardLayout from '../../../shared/components/layout/DashboardLayout'
 import toast from 'react-hot-toast'
 import authFetch from '../../../services/authFetch'
+import { APP_NAME } from '../../../config/appConfig'
 import { QRCodeSVG } from 'qrcode.react'
 import {
   FileSpreadsheet, ShieldAlert, Sparkles, Save, Upload, RotateCcw,
@@ -975,7 +976,7 @@ export default function ReportBuilderPage() {
                             <QRCodeSVG
                               value={
                                 barcodeCfg.data_field === 'verification_url'
-                                  ? 'https://medcare.com/verify?id=LAB-2026-88492&token=sec_991823'
+                                  ? `${window.location.origin}/verify?id=LAB-2026-88492&token=sec_991823`
                                   : barcodeCfg.data_field === 'sample_id'
                                   ? 'SMP-991823'
                                   : barcodeCfg.data_field === 'patient_id'
@@ -1010,7 +1011,7 @@ export default function ReportBuilderPage() {
                       {/* Header Text */}
                       <div style={{ flex: 1, textAlign: headerCfg.logo_position === 'center' ? 'center' : 'left' }}>
                         <div style={{ fontSize: '1.25rem', fontWeight: 800, color: stylingCfg.primary_color || '#1e40af', lineHeight: 1.2 }}>
-                          {headerCfg.hospital_name || 'HMS System'}
+                          {headerCfg.hospital_name || APP_NAME}
                         </div>
                         <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 600, marginTop: '2px' }}>
                           {headerCfg.tagline || 'Excellence in Healthcare & Diagnostics'}
@@ -1019,7 +1020,7 @@ export default function ReportBuilderPage() {
                           {headerCfg.address || 'Main Boulevard, Medical City'}
                         </div>
                         <div style={{ fontSize: '0.68rem', color: '#64748b' }}>
-                          Phone: {headerCfg.phone || '+92 042 111-MEDCARE'} | Email: {headerCfg.email || 'info@medcarehospital.com'}
+                          Phone: {headerCfg.phone || ''} | Email: {headerCfg.email || ''}
                         </div>
                       </div>
 
@@ -1030,7 +1031,7 @@ export default function ReportBuilderPage() {
                             <QRCodeSVG
                               value={
                                 barcodeCfg.data_field === 'verification_url'
-                                  ? 'https://medcare.com/verify?id=LAB-2026-88492&token=sec_991823'
+                                  ? `${window.location.origin}/verify?id=LAB-2026-88492&token=sec_991823`
                                   : barcodeCfg.data_field === 'sample_id'
                                   ? 'SMP-991823'
                                   : barcodeCfg.data_field === 'patient_id'
@@ -1205,7 +1206,7 @@ export default function ReportBuilderPage() {
                           <div style={{ height: '35px' }} />
                           <div style={{ width: '80%', height: '1px', background: '#94a3b8', marginBottom: '4px' }} />
                           <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#0f172a' }}>{s.label}</div>
-                          <div style={{ fontSize: '0.62rem', color: '#64748b' }}>HMS System Certified Staff</div>
+                          <div style={{ fontSize: '0.62rem', color: '#64748b' }}>HMS Certified Staff</div>
                         </div>
                       ))}
                   </div>
@@ -1235,7 +1236,7 @@ export default function ReportBuilderPage() {
                           <QRCodeSVG
                             value={
                               barcodeCfg.data_field === 'verification_url'
-                                ? 'https://medcare.com/verify?id=LAB-2026-88492&token=sec_991823'
+                                ? `${window.location.origin}/verify?id=LAB-2026-88492&token=sec_991823`
                                 : barcodeCfg.data_field === 'sample_id'
                                 ? 'SMP-991823'
                                 : barcodeCfg.data_field === 'patient_id'

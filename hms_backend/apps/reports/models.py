@@ -1,5 +1,5 @@
 """
-Report Template Models for MedCare HMS
+Report Template Models for HMS
 """
 from django.db import models
 from apps.core.models import BaseModel

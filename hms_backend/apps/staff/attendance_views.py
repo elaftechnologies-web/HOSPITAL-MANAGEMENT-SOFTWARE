@@ -3,6 +3,7 @@ import io
 import qrcode
 from datetime import datetime, time
 from decimal import Decimal
+from django.conf import settings
 from django.utils import timezone
 from django.db.models import Q
 from django.http import HttpResponse
@@ -307,10 +308,10 @@ class StaffIDCardPDFAPIView(APIView):
             'designation': staff.designation.title(),
             'department': staff.department.name if staff.department else 'General Administration',
             'blood_group': staff.blood_group or 'O+',
-            'contact_number': getattr(staff.user, 'phone', '') or '+92 (042) 111-MEDCARE',
+            'contact_number': getattr(staff.user, 'phone', '') or '',
+            'return_address': f"If found, please return to: {settings.APP_NAME}",
             'emergency_contact': getattr(staff.user, 'phone', '') or '+92 300 1234567',
             'validity_period': '2026 – 2028 (2 Years)',
-            'return_address': 'If found, please return to: MedCare General Hospital, Main Boulevard, Medical City',
             'qr_token': str(staff.qr_token),
             'avatar': staff.user.avatar.path if staff.user.avatar else None,
             'avatar_url': staff.user.avatar.path if staff.user.avatar else None,

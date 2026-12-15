@@ -1,6 +1,4 @@
-"""
-MEDCARE HMS — Django Base Settings
-"""
+"""HMS Django base settings."""
 import os
 from pathlib import Path
 from datetime import timedelta
@@ -10,19 +8,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 env = environ.Env(DEBUG=(bool, False))
 
-# Try to read .env from project root (one level above hms_backend)
+# Load a developer's ignored environment file when running outside Compose.
 for env_path in [
-    BASE_DIR.parent / '.env',           # MEDCARE HOSIPTAL/.env
-    BASE_DIR.parent / '.env.example',   # fallback
-    BASE_DIR / '.env',                  # hms_backend/.env
+    BASE_DIR.parent / '.env',
+    BASE_DIR / '.env',
 ]:
     if env_path.exists():
         environ.Env.read_env(str(env_path))
         break
 
+APP_NAME = env('APP_NAME', default='HMS')
 SECRET_KEY = env('SECRET_KEY')
-DEBUG = env('DEBUG')
+DEBUG = env.bool('DEBUG', default=False)
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
+USE_X_FORWARDED_PORT = True
 
 # ─── Application Definition ────────────────────────────────────────────────────
 DJANGO_APPS = [
@@ -106,10 +108,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',  # works with both psycopg2 and psycopg3
-        'NAME': env('POSTGRES_DB', default='hms_db'),
-        'USER': env('POSTGRES_USER', default='hms_user'),
-        'PASSWORD': env('POSTGRES_PASSWORD', default='hms_secure_password_2024'),
-        'HOST': env('POSTGRES_HOST', default='localhost'),
+        'NAME': env('POSTGRES_DB'),
+        'USER': env('POSTGRES_USER'),
+        'PASSWORD': env('POSTGRES_PASSWORD'),
+        'HOST': env('POSTGRES_HOST', default='postgres'),
         'PORT': env('POSTGRES_PORT', default='5432'),
         'OPTIONS': {
             'connect_timeout': 10,
@@ -163,10 +165,7 @@ SIMPLE_JWT = {
 }
 
 # ─── CORS ──────────────────────────────────────────────────────────────────────
-CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-])
+CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[])
 CORS_ALLOW_CREDENTIALS = True
 
 # ─── Channels (WebSocket) ──────────────────────────────────────────────────────
@@ -174,7 +173,7 @@ CHANNEL_LAYERS = {
     'default': {
         'BACKEND': 'channels_redis.core.RedisChannelLayer',
         'CONFIG': {
-            'hosts': [env('REDIS_URL', default='redis://:redis_secure_pass_2024@redis:6379/0')],
+            'hosts': [env('REDIS_URL')],
         },
     },
 }
@@ -183,13 +182,13 @@ CHANNEL_LAYERS = {
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': env('REDIS_URL', default='redis://:redis_secure_pass_2024@redis:6379/0'),
+        'LOCATION': env('REDIS_URL'),
     }
 }
 
 # ─── Celery ────────────────────────────────────────────────────────────────────
-CELERY_BROKER_URL = env('CELERY_BROKER_URL', default='redis://:redis_secure_pass_2024@redis:6379/1')
-CELERY_RESULT_BACKEND = env('CELERY_RESULT_BACKEND', default='redis://:redis_secure_pass_2024@redis:6379/2')
+CELERY_BROKER_URL = env('CELERY_BROKER_URL')
+CELERY_RESULT_BACKEND = env('CELERY_RESULT_BACKEND')
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
@@ -219,8 +218,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ─── API Docs (Spectacular) ────────────────────────────────────────────────────
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'HMS System API',
-    'DESCRIPTION': 'HMS System — Hospital management REST API',
+    'TITLE': f'{APP_NAME} API',
+    'DESCRIPTION': f'{APP_NAME} — Hospital management REST API',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
@@ -233,7 +232,7 @@ EMAIL_PORT = env.int('EMAIL_PORT', default=587)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
 EMAIL_USE_TLS = True
-DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='noreply@medcarehospital.com')
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='')
 
 # ─── Logging ───────────────────────────────────────────────────────────────────
 LOGGING = {
@@ -271,7 +270,7 @@ LOGGING = {
 
 # ─── HMS Custom Settings ───────────────────────────────────────────────────────
 HMS_SETTINGS = {
-    'HOSPITAL_NAME': 'HMS System',
+    'HOSPITAL_NAME': APP_NAME,
     'HOSPITAL_CITY': 'Karachi',
     'HOSPITAL_COUNTRY': 'Pakistan',
     'MRN_PREFIX': 'MRN',
@@ -284,15 +283,6 @@ HMS_SETTINGS = {
     'AI_SERVICE_URL': env('AI_SERVICE_URL', default='http://ai_svc:8002'),
 }
 
-# ─── CORS ──────────────────────────────────────────────────────────────────────
-CORS_ALLOW_ALL_ORIGINS = True
-CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-]
 CORS_ALLOW_HEADERS = [
     'accept',
     'accept-encoding',

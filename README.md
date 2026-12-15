@@ -225,20 +225,20 @@ Follow the quick interactive prompt to complete deployment and receive your shar
 ## 🔑 Pre-Configured Test Accounts & Login Credentials
 
 > **Login Portal**: [http://localhost:3000/login](http://localhost:3000/login)  
-> *Note: Click any role quick-select chip on the login interface to automatically populate credentials.*
+> *Note: Demo accounts are seeded only when `SEED_DEMO_DATA=true` and use the password configured in `DEMO_PASSWORD`. Role quick-select chips are shown only when `VITE_DEMO_MODE=true`.*
 
 | Role | Email Address | Password | Portal Dashboard Route |
 | :--- | :--- | :--- | :--- |
-| **Super Admin** | `superadmin@medcare.com` | `Password123!` | `/admin/dashboard` |
-| **Hospital Admin** | `admin@medcare.com` | `Password123!` | `/admin/dashboard` |
-| **Doctor** | `doctor@medcare.com` | `Password123!` | `/doctor/dashboard` |
-| **Nurse** | `nurse@medcare.com` | `Password123!` | `/doctor/dashboard` |
-| **Receptionist** | `receptionist@medcare.com` | `Password123!` | `/reception/dashboard` |
-| **Pharmacist** | `pharmacist@medcare.com` | `Password123!` | `/pharmacy/dashboard` |
-| **Lab Technician** | `labtech@medcare.com` | `Password123!` | `/lab/dashboard` |
-| **HR Officer** | `hrofficer@medcare.com` | `Password123!` | `/admin/hr` |
-| **Accountant** | `accountant@medcare.com` | `Password123!` | `/admin/billing` |
-| **Patient** | `patient@medcare.com` | `Password123!` | `/patient/dashboard` |
+| **Super Admin** | `superadmin@medcare.com` | `DEMO_PASSWORD` | `/admin/dashboard` |
+| **Hospital Admin** | `admin@medcare.com` | `DEMO_PASSWORD` | `/admin/dashboard` |
+| **Doctor** | `doctor@medcare.com` | `DEMO_PASSWORD` | `/doctor/dashboard` |
+| **Nurse** | `nurse@medcare.com` | `DEMO_PASSWORD` | `/doctor/dashboard` |
+| **Receptionist** | `receptionist@medcare.com` | `DEMO_PASSWORD` | `/reception/dashboard` |
+| **Pharmacist** | `pharmacist@medcare.com` | `DEMO_PASSWORD` | `/pharmacy/dashboard` |
+| **Lab Technician** | `labtech@medcare.com` | `DEMO_PASSWORD` | `/lab/dashboard` |
+| **HR Officer** | `hrofficer@medcare.com` | `DEMO_PASSWORD` | `/admin/hr` |
+| **Accountant** | `accountant@medcare.com` | `DEMO_PASSWORD` | `/admin/billing` |
+| **Patient** | `patient@medcare.com` | `DEMO_PASSWORD` | `/patient/dashboard` |
 
 ---
 

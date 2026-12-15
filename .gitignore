@@ -34,6 +34,8 @@ minio_data/
 ACCOUNTS.*
 DUMMY_ACCOUNTS.*
 scratch_*
-test_*.pdf
+*.pdf
 *_preview.png
 hms_frontend/dist/
+medcare_matches.txt
+send_to_claude.txt

@@ -1,3 +1,4 @@
+
 /**
  * Export Utilities for Analytics & Reports
  * Supports downloading tables as Excel/CSV & PDF Reports
@@ -87,7 +88,7 @@ export function exportToPDF(reportTitle, summaryMetrics, tableHeaders, tableData
     <!DOCTYPE html>
     <html>
       <head>
-        <title>${reportTitle} — HMS System</title>
+        <title>${reportTitle} — ${APP_NAME}</title>
         <style>
           body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #0f172a; }
           .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
@@ -101,7 +102,7 @@ export function exportToPDF(reportTitle, summaryMetrics, tableHeaders, tableData
       <body>
         <div class="header">
           <div>
-            <div class="title">🏥 HMS System</div>
+            <div class="title">🏥 ${APP_NAME}</div>
             <div style="font-size: 14px; font-weight: 700; color: #2563eb; margin-top: 4px;">${reportTitle}</div>
           </div>
           <div class="subtitle" style="text-align: right;">

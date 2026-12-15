@@ -1,5 +1,5 @@
 """
-MEDCARE HMS — Core Base Models & Utilities
+HMS — Core Base Models & Utilities
 """
 import uuid
 from django.db import models

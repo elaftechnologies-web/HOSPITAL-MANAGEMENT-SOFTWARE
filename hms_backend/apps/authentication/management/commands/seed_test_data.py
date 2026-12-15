@@ -4,10 +4,12 @@ Comprehensive Management Command to Seed Realistic Test & Dummy Data Across ALL 
 Usage:
     python manage.py seed_test_data
 """
+import os
 import uuid
 import random
 from datetime import date, datetime, timedelta
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
@@ -31,6 +33,9 @@ class Command(BaseCommand):
     help = 'Seeds realistic dummy data across ALL Hospital Management System modules.'
 
     def handle(self, *args, **options):
+        demo_password = os.environ.get('DEMO_PASSWORD', '')
+        if not demo_password:
+            raise CommandError('DEMO_PASSWORD must be set before seeding test data.')
         self.stdout.write(self.style.NOTICE("Starting System Test Data Seeding..."))
 
         # ─── 1. DEPARTMENTS & SPECIALIZATIONS ────────────────────────────────
@@ -60,7 +65,7 @@ class Command(BaseCommand):
                     'name': d['name'],
                     'floor': d['floor'],
                     'phone_extension': d['phone'],
-                    'description': f"{d['name']} department of MedCare Hospital."
+                    'description': f"{d['name']} department of {settings.APP_NAME}."
                 }
             )
             departments[d['code']] = dept_obj
@@ -194,8 +199,9 @@ class Command(BaseCommand):
                     'is_active': True,
                 }
             )
-            user.set_password('password123')
-            user.save()
+            if created:
+                user.set_password(demo_password)
+                user.save()
 
             role_obj, _ = Role.objects.get_or_create(name=s['role'], defaults={'description': f"{s['role']} role"})
             UserRole.objects.get_or_create(user=user, role=role_obj, defaults={'department': s['dept'], 'is_primary': True})
@@ -228,7 +234,7 @@ class Command(BaseCommand):
                 )
 
             seeded_staff[s['email']] = staff_profile
-            credentials_list.append((s['role'], s['email'], 'password123', staff_profile.employee_id))
+            credentials_list.append((s['role'], s['email'], staff_profile.employee_id))
 
         self.stdout.write(self.style.SUCCESS(f"* Seeded {len(seeded_staff)} Staff User Accounts with active credentials."))
 
@@ -539,14 +545,14 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS("* Seeded Completed OT Surgery & Executed Part 2 Inventory Deduction!"))
 
-        # ─── 13. PRINT LOGIN CREDENTIALS ────────────────────────────────────
+        # ─── 13. PRINT SEEDED ACCOUNTS (WITHOUT PASSWORDS) ───────────────────
         self.stdout.write("\n" + "=" * 70)
         self.stdout.write(self.style.NOTICE("SYSTEM SEED COMPLETE — READY FOR FULL TESTING"))
         self.stdout.write("=" * 70)
-        self.stdout.write(self.style.SUCCESS(f"{'ROLE':<20} | {'EMAIL':<32} | {'PASSWORD':<12} | {'EMP ID'}"))
+        self.stdout.write(self.style.SUCCESS(f"{'ROLE':<20} | {'EMAIL':<32} | {'EMP ID'}"))
         self.stdout.write("-" * 70)
 
-        for role, email, pwd, emp_id in credentials_list:
-            self.stdout.write(f"{role:<20} | {email:<32} | {pwd:<12} | {emp_id}")
+        for role, email, emp_id in credentials_list:
+            self.stdout.write(f"{role:<20} | {email:<32} | {emp_id}")
 
         self.stdout.write("=" * 70 + "\n")

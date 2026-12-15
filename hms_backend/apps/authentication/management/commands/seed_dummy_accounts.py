@@ -2,7 +2,8 @@
 Management command: Seed dummy accounts for all 10 HMS roles
 """
 from datetime import date
-from django.core.management.base import BaseCommand
+import os
+from django.core.management.base import BaseCommand, CommandError
 from django.contrib.auth import get_user_model
 from apps.authentication.models import Role, UserRole
 from apps.staff.models import Department, Staff
@@ -12,9 +13,12 @@ User = get_user_model()
 
 
 class Command(BaseCommand):
-    help = 'Seeds active dummy accounts for all 10 HMS roles with default password Password123!'
+    help = 'Seeds active dummy accounts for all 10 HMS roles using DEMO_PASSWORD.'
 
     def handle(self, *args, **options):
+        default_password = os.environ.get('DEMO_PASSWORD', '')
+        if not default_password:
+            raise CommandError('DEMO_PASSWORD must be set before seeding demo accounts.')
         self.stdout.write(self.style.NOTICE("🚀 Starting dummy account seeding..."))
 
         # 1. Ensure Departments exist
@@ -185,8 +189,6 @@ class Command(BaseCommand):
             },
         ]
 
-        default_password = 'Password123!'
-
         for acc in accounts_config:
             # Get or create Role
             role_obj, _ = Role.objects.get_or_create(
@@ -208,14 +210,15 @@ class Command(BaseCommand):
                 }
             )
 
-            # Update password & active status
-            user.set_password(default_password)
-            user.is_active = True
-            user.must_change_password = False
-            if acc.get('is_superuser'):
-                user.is_superuser = True
-                user.is_staff = True
-            user.save()
+            # Set the configured demo password only when this account is first created.
+            if created:
+                user.set_password(default_password)
+                user.is_active = True
+                user.must_change_password = False
+                if acc.get('is_superuser'):
+                    user.is_superuser = True
+                    user.is_staff = True
+                user.save()
 
             # Ensure Primary Role mapping
             UserRole.objects.get_or_create(
@@ -256,7 +259,7 @@ class Command(BaseCommand):
                         address=p_info['address'],
                     )
 
-            action = "Created" if created else "Updated password/role for"
+            action = "Created" if created else "Kept existing"
             self.stdout.write(self.style.SUCCESS(f"  ✅ {action} [{acc['role']}] {acc['email']}"))
 
         # 3. Seed Wards & Beds

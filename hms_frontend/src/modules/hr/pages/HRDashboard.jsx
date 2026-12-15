@@ -543,7 +543,7 @@ export default function HRDashboard() {
             <div className="modal-body" style={{ padding: '1.5rem', background: '#ffffff', color: '#0f172a', borderRadius: 'var(--radius-md)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #2563eb', paddingBottom: '1rem', marginBottom: '1rem' }}>
                 <div>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#2563eb', margin: 0 }}>HMS SYSTEM</h2>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#2563eb', margin: 0 }}>HMS</h2>
                   <p style={{ fontSize: '0.8rem', color: '#64748b', margin: 0 }}>Staff Monthly Salary Payslip</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>

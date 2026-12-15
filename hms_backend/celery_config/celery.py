@@ -1,5 +1,5 @@
 """
-Celery Application Configuration — MEDCARE HMS
+Celery Application Configuration — HMS
 """
 import os
 from celery import Celery

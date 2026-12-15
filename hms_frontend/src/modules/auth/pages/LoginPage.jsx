@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
-import { setCredentials } from '../store/authSlice'
 import { useLoginMutation } from '../services/authApi'
+import { APP_NAME, DEMO_MODE } from '../../../config/appConfig'
 import {
   Mail, Lock, Eye, EyeOff, Shield, Activity,
   Users, ClipboardList, HeartPulse, Loader2,
@@ -25,21 +24,20 @@ const ROLE_ROUTES = {
 }
 
 const DEMO_ACCOUNTS = [
-  { role: 'Super Admin',  email: 'superadmin@medcare.com',   pass: 'Admin@12345',   icon: Crown,        color: '#f59e0b', bgGlow: 'rgba(245, 158, 11, 0.15)' },
-  { role: 'Admin',        email: 'admin@medcare.com',        pass: 'Admin@12345',   icon: ShieldCheck,  color: '#6366f1', bgGlow: 'rgba(99, 102, 241, 0.15)' },
-  { role: 'Doctor',       email: 'doctor@medcare.com',       pass: 'Doctor@12345',  icon: Stethoscope,  color: '#06b6d4', bgGlow: 'rgba(6, 182, 212, 0.15)' },
-  { role: 'Receptionist', email: 'receptionist@medcare.com', pass: 'Recept@12345',  icon: Hospital,     color: '#10b981', bgGlow: 'rgba(16, 185, 129, 0.15)' },
-  { role: 'Lab Tech',     email: 'labtech@medcare.com',      pass: 'Lab@12345',     icon: FlaskConical, color: '#8b5cf6', bgGlow: 'rgba(139, 92, 246, 0.15)' },
-  { role: 'Pharmacist',   email: 'pharmacist@medcare.com',   pass: 'Pharma@12345',  icon: Pill,         color: '#ec4899', bgGlow: 'rgba(236, 72, 153, 0.15)' },
-  { role: 'Nurse',        email: 'nurse@medcare.com',        pass: 'Nurse@12345',   icon: HeartPulse,   color: '#14b8a6', bgGlow: 'rgba(20, 184, 166, 0.15)' },
-  { role: 'Accountant',   email: 'accountant@medcare.com',   pass: 'Account@12345', icon: Receipt,      color: '#f97316', bgGlow: 'rgba(249, 115, 22, 0.15)' },
-  { role: 'HR Officer',   email: 'hrofficer@medcare.com',    pass: 'Hr@12345',      icon: Briefcase,    color: '#84cc16', bgGlow: 'rgba(132, 204, 22, 0.15)' },
-  { role: 'Patient',      email: 'patient@medcare.com',      pass: 'Patient@12345', icon: User,         color: '#3b82f6', bgGlow: 'rgba(59, 130, 246, 0.15)' },
+  { role: 'Super Admin',  email: 'superadmin@medcare.com', icon: Crown,        color: '#f59e0b', bgGlow: 'rgba(245, 158, 11, 0.15)' },
+  { role: 'Admin',        email: 'admin@medcare.com',      icon: ShieldCheck,  color: '#6366f1', bgGlow: 'rgba(99, 102, 241, 0.15)' },
+  { role: 'Doctor',       email: 'doctor@medcare.com',     icon: Stethoscope,  color: '#06b6d4', bgGlow: 'rgba(6, 182, 212, 0.15)' },
+  { role: 'Receptionist', email: 'receptionist@medcare.com', icon: Hospital,   color: '#10b981', bgGlow: 'rgba(16, 185, 129, 0.15)' },
+  { role: 'Lab Tech',     email: 'labtech@medcare.com',    icon: FlaskConical, color: '#8b5cf6', bgGlow: 'rgba(139, 92, 246, 0.15)' },
+  { role: 'Pharmacist',   email: 'pharmacist@medcare.com', icon: Pill,         color: '#ec4899', bgGlow: 'rgba(236, 72, 153, 0.15)' },
+  { role: 'Nurse',        email: 'nurse@medcare.com',      icon: HeartPulse,   color: '#14b8a6', bgGlow: 'rgba(20, 184, 166, 0.15)' },
+  { role: 'Accountant',   email: 'accountant@medcare.com', icon: Receipt,      color: '#f97316', bgGlow: 'rgba(249, 115, 24, 0.15)' },
+  { role: 'HR Officer',   email: 'hrofficer@medcare.com',  icon: Briefcase,    color: '#84cc16', bgGlow: 'rgba(132, 204, 22, 0.15)' },
+  { role: 'Patient',      email: 'patient@medcare.com',    icon: User,         color: '#3b82f6', bgGlow: 'rgba(59, 130, 246, 0.15)' },
 ]
 
 export default function LoginPage() {
   const navigate = useNavigate()
-  const dispatch = useDispatch()
   const [login, { isLoading }] = useLoginMutation()
   const [form, setForm]           = useState({ email: '', password: '' })
   const [error, setError]         = useState('')
@@ -49,7 +47,7 @@ export default function LoginPage() {
   const [selectedRole, setSelectedRole] = useState(null)
 
   const handleQuickFill = (acc) => {
-    setForm({ email: acc.email, password: acc.pass })
+    setForm({ email: acc.email, password: '' })
     setSelectedRole(acc.role)
     setError('')
   }
@@ -63,43 +61,6 @@ export default function LoginPage() {
       const role = user.role || user.roles?.[0] || 'ADMIN'
       navigate(ROLE_ROUTES[role] || '/admin/dashboard')
     } catch (err) {
-      const isFetchError = err?.status === 'FETCH_ERROR' || (typeof err?.error === 'string' && err?.error?.includes('Failed to fetch'))
-      const matchedAccount = DEMO_ACCOUNTS.find(a => a.email.toLowerCase() === form.email.trim().toLowerCase())
-      
-      if (isFetchError) {
-        // Fallback for Vercel Live Demo / Standalone Mode without active Django server
-        let role = 'ADMIN'
-        if (matchedAccount) {
-          const roleMap = {
-            'Super Admin': 'SUPER_ADMIN',
-            'Admin': 'ADMIN',
-            'Doctor': 'DOCTOR',
-            'Nurse': 'NURSE',
-            'Receptionist': 'RECEPTIONIST',
-            'Pharmacist': 'PHARMACIST',
-            'Lab Tech': 'LAB_TECHNICIAN',
-            'HR Officer': 'HR_OFFICER',
-            'Accountant': 'ACCOUNTANT',
-            'Patient': 'PATIENT',
-          }
-          role = roleMap[matchedAccount.role] || 'ADMIN'
-        }
-        dispatch(setCredentials({
-          access: 'demo_token_vercel',
-          refresh: 'demo_refresh_token_vercel',
-          user: {
-            id: 999,
-            email: form.email.trim(),
-            first_name: matchedAccount?.role || selectedRole || 'Demo',
-            last_name: 'User',
-            role: role,
-            roles: [role]
-          }
-        }))
-        navigate(ROLE_ROUTES[role] || '/admin/dashboard')
-        return
-      }
-
       const msg =
         err?.data?.error?.message ||
         err?.data?.detail ||
@@ -136,7 +97,7 @@ export default function LoginPage() {
             <HeartPulse size={26} color="#fff" strokeWidth={2.5} />
           </div>
           <div>
-            <div style={{ color: '#fff', fontWeight: 900, fontSize: '1.15rem', letterSpacing: '0.05em' }}>HMS SYSTEM</div>
+            <div style={{ color: '#fff', fontWeight: 900, fontSize: '1.15rem', letterSpacing: '0.05em' }}>{APP_NAME}</div>
             <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.05em' }}>ENTERPRISE HEALTHCARE PLATFORM</div>
           </div>
         </div>
@@ -181,7 +142,7 @@ export default function LoginPage() {
           </div>
 
           <h1 style={{ color: '#fff', fontWeight: 900, fontSize: '2rem', lineHeight: 1.2, marginBottom: '0.35rem' }}>Welcome Back 👋</h1>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.88rem', marginBottom: '1.75rem' }}>Sign in to HMS System</p>
+          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.88rem', marginBottom: '1.75rem' }}>Sign in to {APP_NAME}</p>
 
           {/* Error Banner */}
           {error && (
@@ -248,6 +209,7 @@ export default function LoginPage() {
             </button>
           </form>
 
+          {DEMO_MODE && <>
           {/* Divider */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', margin: '1.4rem 0 1rem' }}>
             <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.07)' }} />
@@ -262,7 +224,7 @@ export default function LoginPage() {
               const IconComp = acc.icon
               return (
                 <button key={acc.role} type="button" onClick={() => handleQuickFill(acc)}
-                  title={`${acc.email}\nPassword: ${acc.pass}`}
+                  title={acc.email}
                   style={{
                     padding: '0.55rem 0.25rem',
                     borderRadius: '12px',
@@ -337,9 +299,10 @@ export default function LoginPage() {
               </button>
             </div>
           )}
+          </>}
 
           <p style={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.7rem', textAlign: 'center' }}>
-            © 2025 HMS System
+            © 2025 {APP_NAME}
           </p>
         </div>
       </div>
